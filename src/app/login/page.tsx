@@ -46,7 +46,7 @@ export default function LoginPage() {
               id="email"
               type="email"
               value={email}
-              onChange={(e) => setEmail(e.target.value.toLowerCase())}
+              onChange={(e) => setEmail(e.target.value)}
               required
               autoComplete="email"
               className="login-input"

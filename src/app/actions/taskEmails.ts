@@ -36,25 +36,4 @@ export default class Email {
             }
         }
     }
-
-
-    async sendTaskDoneEmail(userId: string, taskData: {title: string, description?: string, dueDate?: string}) {
-        const resend = new Resend();
-
-        let user;
-
-        try {
-            [user] = await db 
-                .select()
-                .from(users)
-                .where(eq(users.id, userId))
-                .limit(1);
-
-        //Add the new completed email here
-        } catch (error) {
-            console.log(`ERROR: failed to send email for ${user?.email}`);
-        }
-
-    }
-
 }
